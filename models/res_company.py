@@ -1,7 +1,7 @@
 import logging
 import warnings
 
-from odoo import _, api, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -15,6 +15,11 @@ except ImportError:
 
 class ResCompany(models.Model):
     _inherit = "res.company"
+
+    arba_cit = fields.Char(
+        string="ARBA CIT Password",
+        help="Clave CIT para conectarse al webservice de ARBA para consulta de alícuotas de retención y percepción de IIBB",
+    )
 
     @api.model
     def _get_arba_environment_type(self):
