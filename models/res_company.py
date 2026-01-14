@@ -53,7 +53,10 @@ class ResCompany(models.Model):
         Method to be called
         """
         self.ensure_one()
-        cuit = self.partner_id.ensure_vat()
+        # Get VAT directly to avoid context issues with ensure_vat()
+        if not self.partner_id.vat:
+            raise UserError(_("La compañía %s no tiene configurado un CUIT/CUIL") % self.name)
+        cuit = self.partner_id.vat
 
         if not self.arba_cit:
             raise UserError(_("You must configure CIT password on company %s") % (self.name))

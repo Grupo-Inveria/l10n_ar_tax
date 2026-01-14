@@ -165,7 +165,10 @@ class AccountFiscalPositionL10nArTax(models.Model):
         """
         self.ensure_one()
 
-        cuit = partner.ensure_vat()
+        # Get VAT directly to avoid context issues with ensure_vat()
+        if not partner.vat:
+            raise UserError(_("El partner %s no tiene configurado un CUIT/CUIL") % partner.name)
+        cuit = partner.vat
         _logger.info("Getting ARBA data for cuit %s from date %s to date %s" % (date, to_date, cuit))
 
         padron_file = self.env["res.company.jurisdiction.padron"].search(
